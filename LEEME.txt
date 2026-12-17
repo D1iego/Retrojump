@@ -1,0 +1,16 @@
+﻿RetroJump para navegador
+
+Abre la carpeta RetroJump en Unity 6000.3.12f1 con Web Build Support.
+En File > Build Profiles, selecciona Web como plataforma activa.
+Usa el menú RetroJump > Exportar para web. Los archivos quedarán en Builds/RetroJump.
+
+Para usar el reproductor con controles y crear también el HTML sin servidor,
+ejecuta python Herramientas/empaquetar.py desde la carpeta del proyecto
+después de exportar. Requiere Python 3.9 o posterior y solo usa la biblioteca estándar.
+El resultado se guarda en Builds/RetroJump.html y Builds/RetroJump-Web.zip.
+Para publicar en la web, extrae el ZIP y conserva index.html junto a la carpeta Build.
+
+Pulsa Enter para empezar o elige un nivel con 1, 2 o 3 en el menú.
+Usa A y D o las flechas para moverte, W o flecha arriba para saltar
+y Espacio para disparar. Puedes saltar una segunda vez en el aire.
+Con R reinicias el nivel y con M regresas al menú.

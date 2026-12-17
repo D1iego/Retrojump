@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28e460855323ad04a9ab4fe030582a4c, type: 3}
+  m_Name: Robot
+  m_EditorClassIdentifier: Assembly-CSharp::SPlayer
+  personajeJugable: {fileID: 934681459250068870, guid: fa88f2b3fc862584d9a8372b8285186e, type: 3}
+  imagen: {fileID: 2861093420453045944, guid: 8474163d9c7d194419d65145a7f113a4, type: 3}
+  nombre: Robot

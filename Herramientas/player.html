@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroJump</title>
+<meta name="theme-color" content="#101423">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b0f1b;color:#eef3ff;font-family:system-ui,sans-serif}
+main{width:min(1100px,95vw,calc((100svh - 140px)*16/9));margin:22px auto}
+header,footer,.row,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:14px}
+header{margin-bottom:13px}
+h1{margin:0;font:900 clamp(19px,3.5vw,26px)/1.2 Consolas,monospace;letter-spacing:-1px;color:#ffd26a}
+.row{gap:10px}
+.bot{display:block;width:32px;height:32px;background:url("__BOT__") -16px -28px/512px 704px no-repeat;image-rendering:pixelated}
+button{background:#1d263c;color:#e4edff;gap:9px;border:1px solid #394665;border-radius:6px;padding:9px 12px;font:600 13px system-ui;cursor:pointer}
+button:hover{background:#2d3957}button:focus-visible{outline:2px solid #ffd26a}button:disabled{opacity:.55;cursor:wait}
+section{position:relative;aspect-ratio:16/9;background:#111827;box-shadow:0 0 0 1px #394664,0 14px 48px #0004;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+section:fullscreen{background:black;display:grid;place-items:center;width:100vw;height:100vh}
+section:fullscreen canvas{width:min(100vw,177.77778vh);height:min(100vh,56.25vw)}
+#load{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at center,#243049,#0c1221);text-align:center}
+#load[hidden],button[hidden]{display:none}
+#load img{width:62%;max-width:470px;margin:-5% 0 -3%;image-rendering:pixelated}
+progress{appearance:none;display:block;border:1px solid #586480;background:#0a0f1b;width:43%;max-width:340px;height:11px;padding:2px;accent-color:#ffc645}
+progress::-webkit-progress-bar{background:#0a0f1b}progress::-webkit-progress-value{background:#ffca58}progress::-moz-progress-bar{background:#ffca58}
+#msg{max-width:90%;font:600 14px/1.45 Consolas,monospace;color:#e5edff}
+footer{flex-wrap:wrap;margin-top:18px;color:#b9c5dc;font-size:13px;row-gap:12px}
+footer span{white-space:nowrap}
+kbd{border:1px solid #45526d;box-shadow:0 2px #36415c;padding:3px 7px;border-radius:4px;min-width:25px;background:#1d263a;color:white;display:inline-block;text-align:center;font:600 13px/1.1 Consolas,monospace}
+#mobile{display:none;color:#ffd985;font-size:14px}
+@media(pointer:coarse){#mobile{display:block}}
+@media(max-width:720px),(max-height:490px){main{width:94vw}footer{justify-content:center;gap:13px 20px;font-size:12px}button{font-size:12px}}
+@media(max-height:490px) and (orientation:landscape){main{margin:0;width:min(100vw,177.77778svh)}header,footer,#mobile{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row"><i class="bot" aria-hidden="true"></i><h1>RetroJump</h1></div>
+<button id="expand" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m8-4v4h-4"/></svg>Pantalla completa</button>
+</header>
+<section id="play">
+<canvas id="game" width="960" height="540" tabindex="0" aria-label="RetroJump. Pulsa Enter en el menú para iniciar el primer nivel." aria-describedby="keys"></canvas>
+<div id="load"><img src="__TITLE__" alt=""><progress id="progress" value="0" max="100" aria-label="Carga del juego"></progress>
+<p id="msg" role="status">Preparando el juego…</p><button id="again" hidden>Volver a intentar</button></div>
+</section>
+<footer id="keys">
+<span><kbd>Enter</kbd> Iniciar</span><span><kbd>A</kbd> <kbd>D</kbd> Mover</span>
+<span><kbd>W</kbd> Saltar ×2</span><span><kbd>Espacio</kbd> Disparar</span>
+<span><kbd>R</kbd> Reiniciar</span><span><kbd>M</kbd> Menú</span>
+</footer>
+<p id="mobile">Para jugar necesitas un teclado. En el menú puedes elegir nivel con 1, 2 o 3.</p>
+</main>
+<script>
+const canvas=document.querySelector('#game'), panel=document.querySelector('#play'),
+  cover=document.querySelector('#load'), message=document.querySelector('#msg'),
+  meter=document.querySelector('#progress'), retry=document.querySelector('#again'), expand=document.querySelector('#expand');
+function error(text){console.error(text);cover.hidden=false;meter.hidden=true;message.textContent=text;retry.hidden=false}
+retry.onclick=()=>location.reload();
+expand.onclick=async()=>{try{await panel.requestFullscreen();canvas.focus()}catch{canvas.focus()}};
+if(!panel.requestFullscreen)expand.hidden=true;
+canvas.addEventListener('pointerdown',()=>canvas.focus());
+document.addEventListener('fullscreenchange',()=>canvas.focus());
+document.addEventListener('keydown',e=>{if(document.activeElement===canvas&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
+async function run(){
+ if(!document.createElement('canvas').getContext('webgl2'))return error('Este navegador no tiene WebGL 2 disponible. Prueba con aceleración gráfica en Chrome, Edge o Firefox.');
+ const files=__FILES__;
+ const config={companyName:'RetroJump',productName:'RetroJump',productVersion:'1.0',devicePixelRatio:1,
+  matchWebGLToCanvasSize:false,streamingAssetsUrl:'StreamingAssets',
+  showBanner:(str,type)=>{if(type==='error'){console.error(str);error('No se pudo iniciar el juego. Comprueba que el navegador tenga WebGL 2 activo.')}else console.warn(str)}};
+ const urls=[];
+ for(const [k,f] of Object.entries(files)){
+   if(typeof f==='string'){config[k]=f;continue}
+   const data=Uint8Array.fromBase64?Uint8Array.fromBase64(f.content):Uint8Array.from(atob(f.content),c=>c.charCodeAt(0));
+   let blob=new Blob([data],{type:f.type});
+   if(data[0]===31&&data[1]===139&&window.DecompressionStream){
+     const buf=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+     blob=new Blob([buf],{type:f.type});
+   }
+   const url=URL.createObjectURL(blob);urls.push(url);config[k]=url;
+ }
+ if(!urls.length&&location.protocol==='file:')return error('Abre la versión local RetroJump.html o sirve esta carpeta mediante HTTP.');
+ const script=document.createElement('script');script.src=config.loaderUrl;
+ await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.body.appendChild(script)});
+ const game=await createUnityInstance(canvas,config,n=>{
+    meter.value=Math.round(100*n);message.textContent='Cargando '+meter.value+' %';
+ });
+ cover.hidden=true;expand.disabled=false;canvas.focus({preventScroll:true});
+ for(const url of urls)URL.revokeObjectURL(url);
+}
+run().catch(e=>{console.error(e);error('No se pudo cargar RetroJump. Vuelve a intentarlo con Chrome o Edge actualizado.')});
+</script>
+</body>
+</html>
