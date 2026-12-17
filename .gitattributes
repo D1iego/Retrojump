@@ -1,3 +1,4 @@
+# Project customization: binary assets are stored directly in Git.
 # Unity .gitattributes Template
 # Source: https://github.com/gitattributes/gitattributes/blob/master/Unity.gitattributes
 # Last synced: 2026-02-04
@@ -7,7 +8,7 @@
 # and distributed under MIT License.
 
 # Define macros (only works in top-level gitattributes files)
-[attr]lfs               filter=lfs diff=lfs merge=lfs -text
+[attr]binary-asset      -filter -diff -merge -text
 [attr]unity-json        eol=lf linguist-language=json
 [attr]unity-yaml        merge=unityyamlmerge eol=lf linguist-language=yaml
 
@@ -70,102 +71,102 @@
 Assets/Plugins/**           linguist-generated
 Packages/packages-lock.json linguist-generated
 
-# Unity LFS
-*.cubemap               lfs
-*.unitypackage          lfs
+# Binary assets stored directly in Git
+*.cubemap                   binary-asset
+*.unitypackage                   binary-asset
 
 # 3D models
-*.3dm                   lfs
-*.3ds                   lfs
-*.blend                 lfs
-*.blend1                lfs
-*.c4d                   lfs
-*.collada               lfs
-*.dae                   lfs
-*.dxf                   lfs
-*.FBX                   lfs
-*.fbx                   lfs
-*.jas                   lfs
-*.lws                   lfs
-*.lxo                   lfs
-*.ma                    lfs
-*.max                   lfs
-*.mb                    lfs
-*.obj                   lfs
-*.ply                   lfs
-*.skp                   lfs
-*.stl                   lfs
-*.ztl                   lfs
+*.3dm                   binary-asset
+*.3ds                   binary-asset
+*.blend                   binary-asset
+*.blend1                   binary-asset
+*.c4d                   binary-asset
+*.collada                   binary-asset
+*.dae                   binary-asset
+*.dxf                   binary-asset
+*.FBX                   binary-asset
+*.fbx                   binary-asset
+*.jas                   binary-asset
+*.lws                   binary-asset
+*.lxo                   binary-asset
+*.ma                   binary-asset
+*.max                   binary-asset
+*.mb                   binary-asset
+*.obj                   binary-asset
+*.ply                   binary-asset
+*.skp                   binary-asset
+*.stl                   binary-asset
+*.ztl                   binary-asset
 
 # Audio
-*.aif                   lfs
-*.aiff                  lfs
-*.it                    lfs
-*.mod                   lfs
-*.mp3                   lfs
-*.ogg                   lfs
-*.s3m                   lfs
-*.wav                   lfs
-*.xm                    lfs
+*.aif                   binary-asset
+*.aiff                   binary-asset
+*.it                   binary-asset
+*.mod                   binary-asset
+*.mp3                   binary-asset
+*.ogg                   binary-asset
+*.s3m                   binary-asset
+*.wav                   binary-asset
+*.xm                   binary-asset
 
 # Video
-*.asf                   lfs
-*.avi                   lfs
-*.flv                   lfs
-*.mov                   lfs
-*.mp4                   lfs
-*.mpeg                  lfs
-*.mpg                   lfs
-*.ogv                   lfs
-*.wmv                   lfs
+*.asf                   binary-asset
+*.avi                   binary-asset
+*.flv                   binary-asset
+*.mov                   binary-asset
+*.mp4                   binary-asset
+*.mpeg                   binary-asset
+*.mpg                   binary-asset
+*.ogv                   binary-asset
+*.wmv                   binary-asset
 
 # Images
-*.bmp                   lfs
-*.exr                   lfs
-*.gif                   lfs
-*.hdr                   lfs
-*.iff                   lfs
-*.jpeg                  lfs
-*.jpg                   lfs
-*.pict                  lfs
-*.png                   lfs
-*.psd                   lfs
-*.tga                   lfs
-*.tif                   lfs
-*.tiff                  lfs
-*.webp                  lfs
+*.bmp                   binary-asset
+*.exr                   binary-asset
+*.gif                   binary-asset
+*.hdr                   binary-asset
+*.iff                   binary-asset
+*.jpeg                   binary-asset
+*.jpg                   binary-asset
+*.pict                   binary-asset
+*.png                   binary-asset
+*.psd                   binary-asset
+*.tga                   binary-asset
+*.tif                   binary-asset
+*.tiff                   binary-asset
+*.webp                   binary-asset
 
 # Compressed Archive
-*.7z                    lfs
-*.bz2                   lfs
-*.gz                    lfs
-*.rar                   lfs
-*.tar                   lfs
-*.zip                   lfs
+*.7z                   binary-asset
+*.bz2                   binary-asset
+*.gz                   binary-asset
+*.rar                   binary-asset
+*.tar                   binary-asset
+*.zip                   binary-asset
 
 # Compiled Dynamic Library
-*.dll                   lfs
-*.pdb                   lfs
-*.so                    lfs
+*.dll                   binary-asset
+*.pdb                   binary-asset
+*.so                   binary-asset
 
 # Fonts
-*.otf                   lfs
-*.ttf                   lfs
+*.otf                   binary-asset
+*.ttf                   binary-asset
 
 # Executable/Installer
-*.apk                   lfs
-*.exe                   lfs
+*.apk                   binary-asset
+*.exe                   binary-asset
 
 # Documents
-*.pdf                   lfs
+*.pdf                   binary-asset
 
 # ETC
-*.a                     lfs
-*.reason                lfs
-*.rns                   lfs
+*.a                   binary-asset
+*.reason                   binary-asset
+*.rns                   binary-asset
 
 # Spine export file for Unity
-*.skel.bytes            lfs
+*.skel.bytes                   binary-asset
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
